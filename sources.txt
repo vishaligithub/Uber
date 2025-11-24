@@ -1,0 +1,13 @@
+src/main/java/org/example/Main.java
+src/main/java/org/example/model/Rider.java
+src/main/java/org/example/model/Ride.java
+src/main/java/org/example/model/Driver.java
+src/main/java/org/example/model/User.java
+src/main/java/org/example/model/Location.java
+src/main/java/org/example/service/UserService.java
+src/main/java/org/example/service/RideService.java
+src/main/java/org/example/service/DriverService.java
+src/main/java/org/example/strategy/MatchingStrategy.java
+src/main/java/org/example/strategy/DefaultPricingStrategy.java
+src/main/java/org/example/strategy/NearestDriverMatchingStrategy.java
+src/main/java/org/example/strategy/PricingStrategy.java
