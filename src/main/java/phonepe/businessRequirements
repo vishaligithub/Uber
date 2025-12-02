@@ -1,0 +1,57 @@
+1. User Registration & Login
+Register using mobile number.
+OTP-based login/authentication.
+Create and store basic profile (name, phone, optional email).
+
+2. Device Binding
+Bind user to a single device for security.
+Detect SIM mismatch or new device sign-in.
+
+✅ 3. Bank Account Linking
+Fetch eligible bank accounts using mobile number + UPI APIs.
+Link one or more bank accounts.
+Store masked account details.
+Allow account switching.
+
+✅ 4. UPI ID Creation
+Generate and register a virtual payment address (VPA).
+Format: username@provider
+
+✅ 5. Set or Manage UPI PIN
+Support PIN setup for new account.
+Support PIN reset via debit card authentication.
+App must never store UPI PIN.
+
+6. Send Money
+Users should be able to transfer money via:
+✔ UPI ID
+✔ Bank account number + IFSC
+✔ QR Code (optional for MVP)
+✔ Contact list integration (optional, nice-to-have)
+
+
+7. Receive Money
+Generate UPI QR code or share UPI ID.
+Incoming payments automatically update balance.
+Show request-to-pay notifications (optional for MVP).
+
+✅ 8. Balance Check
+Fetch real-time available balance from the bank via UPI API.
+No local caching of balance.
+
+✅ 9. Transaction History
+List of payments sent and received.
+Show transaction status + amount + reference ID.
+Download or share receipt (optional).
+
+✅ 10. Notifications
+Notify user on:
+Sent payment success/failure
+Incoming money received
+Push + In-app notifications.
+
+✅ 11. Security
+
+App lock (PIN/biometric).
+Secure encrypted storage of tokens/sessions.
+Protect input during PIN entry (secure keypad).

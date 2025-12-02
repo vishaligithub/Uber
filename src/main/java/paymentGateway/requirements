@@ -1,0 +1,88 @@
+Payment Creation & Processing
+
+API to create a payment for an order:
+merchantId, orderId, amount, currency, paymentMethod, customer info.
+Generate and return a paymentId.
+Maintain payment lifecycle:
+CREATED → PROCESSING → (PENDING) → SUCCESS | FAILED | CANCELLED | EXPIRED
+
+
+Support both:
+Synchronous confirmation (e.g. some card/UPI flows).
+Asynchronous confirmation (via redirects, webhooks, user approval).
+
+Payment Methods Support
+
+At minimum:
+Cards (credit/debit).
+UPI.
+NetBanking.
+Wallet (optional).
+Later: BNPL / EMI / PayLater.
+Each method needs:
+Validation of input (card number, expiry, CVV, UPI ID, etc.).
+Integration with relevant provider(s).
+
+
+Multi-Provider Integration & Routing
+
+Integrate with multiple external providers:
+Card acquirers / payment processors.
+UPI PSPs.
+NetBanking aggregators.
+Routing logic:
+Primary provider + fallback provider.
+Rule-based routing (by BIN, bank, region, risk score, cost, uptime).
+Abstract via:
+PaymentProcessor / ProviderClient interfaces.
+
+
+Refunds & Cancellations
+
+Full refund and partial refund.
+Refund lifecycle:
+CREATED → PROCESSING → SUCCESS | FAILED
+
+Validate:
+Only refundable statuses (e.g. SUCCESS).
+Total refunded ≤ captured amount.
+Track refunds per payment.
+
+Idempotency & Duplicate Protection
+
+Support idempotency key on critical APIs (e.g. Create Payment, Create Refund).
+If the same request is retried:
+Return same payment/refund result.
+Do not create new charge.
+
+
+Webhooks & Callbacks
+
+Receive webhooks from external providers:
+Payment succeeded/failed.
+Refund status.
+Chargeback/dispute (if supported).
+
+Validate:
+
+Signature / secret.
+Replay-attack protection.
+Send webhooks to merchants:
+payment.created
+payment.succeeded
+payment.failed
+refund.succeeded
+refund.failed
+
+
+Retry & Pending Payment Handling
+Retry external provider calls on:
+Network errors.
+Timeouts.
+5xx responses.
+
+Use exponential backoff + max attempts.
+Background job/service to:
+Re-check PENDING payments.
+
+Mark them SUCCESS/FAILED/EXPIRED based on provider status.
