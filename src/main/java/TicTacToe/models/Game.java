@@ -16,9 +16,6 @@ public class Game {
     private RuleStrategy rules;
     private boolean isGameOver;
 
-
-
-
     public Game(int size){
         board = new Board(size, new Symbol('_'));
         players = new ArrayDeque<>();

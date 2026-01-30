@@ -61,22 +61,22 @@ public class MainClass {
                             .map(Object::toString)
                             .collect(Collectors.joining("\n"))
             );
-//            List<String> sub = availableSeats.subList(2, 5).stream()
-//                    .map(Seat::getId)
-//                    .toList();
-//            System.out.println("tickets "+sub);
+            List<String> sub = availableSeats.subList(2, 5).stream()
+                    .map(Seat::getId)
+                    .toList();
+            System.out.println("tickets "+sub);
             ILockHandler lockHandler = new InMemoryLockHandler();
             BookingService bookingService = new BookingService(bookingRepository, lockHandler, new PaymentService());
-//            Booking booking1 = bookingService.createBooking("user1",showsByTitle.get(0),sub);
-//            System.out.println("booking created "+booking1);
-//
-//
-//            availableSeats = seatAvailabilityService.getAvailableSeats(showsByTitle.get(0));
-//            System.out.println(
-//                    availableSeats.stream()
-//                            .map(Object::toString)
-//                            .collect(Collectors.joining("\n"))
-//            );
+            Booking booking1 = bookingService.createBooking("user1",showsByTitle.get(0),sub);
+            System.out.println("booking created "+booking1);
+
+
+            availableSeats = seatAvailabilityService.getAvailableSeats(showsByTitle.get(0));
+            System.out.println(
+                    availableSeats.stream()
+                            .map(Object::toString)
+                            .collect(Collectors.joining("\n"))
+            );
 
 //            List<String> seat = new ArrayList<>();
 //            seat.add(availableSeats.get(3).getId());

@@ -26,9 +26,13 @@ public class ShowService {
     }
 
     public List<Show> getShowsByTitle(String movieTitle, String location){
-        List<Show> shows = showRepository.showList().stream().filter(show -> show.getShowStatus().equals(ShowEnum.SCHEDULED) && show.getMovie().getName().equalsIgnoreCase(movieTitle))
+        List<Show> shows = showRepository.showList().stream()
+                .filter(show -> show.getShowStatus().equals(ShowEnum.SCHEDULED)
+                        && show.getMovie().getName().equalsIgnoreCase(movieTitle))
                 .toList();
-        return shows.stream().filter( show -> screenRepository.getScreen(show.getScreenId()).getTheatre().getLocation().equalsIgnoreCase(location)).toList();
+        return shows.stream().filter( show -> screenRepository.getScreen(show.getScreenId())
+                        .getTheatre().getLocation().equalsIgnoreCase(location))
+                .toList();
     }
 
 
