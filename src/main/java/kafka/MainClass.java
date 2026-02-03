@@ -22,7 +22,7 @@ public class MainClass {
         broker.getConsumerGroupManager().join(consumer1.getGrpId(), consumer1.getConsumerId());
         Consumer consumer2 = new Consumer(broker, "consumer2","missions");
         broker.getConsumerGroupManager().join(consumer2.getGrpId(), consumer2.getConsumerId());
-//        consumer2.subscribe(topic);
+        consumer2.subscribe(topic);
         consumer1.subscribe(topic);
         broker.getConsumerGroupManager().rebalance(consumer1.getGrpId(),broker.getTopicMap() );
 
