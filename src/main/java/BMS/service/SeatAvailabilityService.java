@@ -16,7 +16,6 @@ public class SeatAvailabilityService {
 
     public SeatAvailabilityService(BookingRepository bookingRepository){
         this.bookingRepository = bookingRepository;
-
     }
 
     public List<Seat> getAvailableSeats(Show show){
